@@ -26,9 +26,9 @@ export function HeroSection() {
       bg: "from-blue-600 to-indigo-700",
     },
     {
-      href: "https://meet.google.com/wdn-eosj-rdw",
+      href: "https://meet.google.com/isn-hyzm-bdk",
       icon: Play,
-      label: "TCA CALL",
+      label: "TCA Meeting",
       bg: "from-cyan-500 to-teal-600",
     },
     {
