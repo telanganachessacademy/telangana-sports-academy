@@ -92,7 +92,7 @@ Consistency is the bridge between goals and accomplishment. At Telangana Sports 
             <span>The High-Performance Hub</span>
           </div>
           
-          <h1 className="text-4xl md:text-6xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
+          <h1 className="text-2xl md:text-4xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
             Elite <span className="text-amber-500 italic">Insights.</span>
           </h1>
           

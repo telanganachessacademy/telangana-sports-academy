@@ -103,7 +103,7 @@ export function EventsPreview() {
               <span>Academy Schedule</span>
             </div>
             
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-none">
+            <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight leading-none">
               Upcoming <span className="text-amber-500 italic">Battles</span>
             </h2>
             

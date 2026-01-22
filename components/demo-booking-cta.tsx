@@ -83,7 +83,7 @@ export function DemoBookingCTA() {
                 <span>Kickstart Your Career</span>
               </div>
               
-              <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">
+              <h2 className="text-2xl md:text-4xl font-black text-slate-900 leading-tight tracking-tight">
                 Experience the <br/>
                 <span className="text-amber-500 italic">Academy Method</span>
               </h2>

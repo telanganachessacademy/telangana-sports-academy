@@ -70,7 +70,7 @@ export default function GalleryPage() {
             <Camera className="w-3.5 h-3.5" />
             <span>Academy Archive</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
+          <h1 className="text-2xl md:text-4xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
             Moments of <span className="text-amber-500 italic uppercase">Victory.</span>
           </h1>
           <p className="text-sm md:text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">

@@ -199,7 +199,7 @@ export default function CoursesPage() {
             <CalendarDays className="w-3.5 h-3.5" />
             <span>2025 Academy Enrollment</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
+          <h1 className="text-2xl md:text-4xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
             Master the <span className="text-amber-500 italic uppercase">Game.</span>
           </h1>
           <p className="text-sm md:text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
@@ -336,7 +336,7 @@ export default function CoursesPage() {
       {/* --- ACADEMY ADVANTAGE (2-in-1 mobile) --- */}
       <section className="py-20 bg-white relative border-t border-slate-100">
          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-12 md:mb-20 tracking-tight leading-none uppercase italic">The TSA Advantage</h2>
+            <h2 className="text-2xl md:text-4xl font-black text-slate-900 mb-12 md:mb-20 tracking-tight leading-none uppercase italic">The TSA Advantage</h2>
             
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-10">
               {[

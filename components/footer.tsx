@@ -65,7 +65,7 @@ export function Footer() {
               </div>
               <div className="flex flex-col">
                 <h3 className="font-black text-xl text-slate-900 tracking-tighter whitespace-nowrap">
-                  Telangana Chess <span className="text-amber-600">Academy</span>
+                  Telangana Sports <span className="text-amber-600">Academy</span>
                 </h3>
                 <div className="flex items-center gap-2 mt-1">
                    <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded border border-amber-100">
@@ -190,7 +190,7 @@ export function Footer() {
         <div className="border-t border-slate-100 mt-20 pt-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-slate-400 text-xs font-bold">
-              © {new Date().getFullYear()} <span className="text-slate-900">Telangana Chess Academy</span>. Empowering strategic minds.
+              © {new Date().getFullYear()} <span className="text-slate-900">Telangana Sports Academy</span>. Empowering strategic minds.
             </p>
             <div className="flex items-center gap-8">
               <Link href="/privacy" className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-amber-600 transition-colors">

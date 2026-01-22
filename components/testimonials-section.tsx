@@ -54,8 +54,8 @@ export function TestimonialsSection() {
             <span>Athlete Stories</span>
           </div>
           
-          <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-none">
-            Voices of Our <br />
+          <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight leading-none">
+            Voices of Our {" "}
             <span className="text-amber-500 italic">Champions</span>
           </h2>
           
@@ -113,7 +113,7 @@ export function TestimonialsSection() {
           
           <div className="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-10 text-center lg:text-left">
             <div className="space-y-2 md:space-y-4">
-              <h3 className="text-2xl md:text-4xl font-black text-white tracking-tight">Ready to join the elite?</h3>
+              <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">Ready to join the elite?</h3>
               <p className="text-slate-400 font-medium text-sm md:text-lg max-w-md">Start your professional training journey with us today.</p>
             </div>
             

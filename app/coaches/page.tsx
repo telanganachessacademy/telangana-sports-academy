@@ -84,7 +84,7 @@ export default function CoachesPage() {
             <span>Elite Academy Faculty</span>
           </div>
           
-          <h1 className="text-4xl md:text-6xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
+          <h1 className="text-2xl md:text-4xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
             Meet Your <span className="text-amber-500 italic uppercase">Coaches.</span>
           </h1>
           
@@ -130,7 +130,7 @@ export default function CoachesPage() {
                       <div className={`inline-block px-3 py-1 rounded-lg text-[9px] md:text-[10px] font-black uppercase tracking-widest mb-3 md:mb-4 border ${styles.badge}`}>
                         {coach.title}
                       </div>
-                      <h3 className="text-3xl md:text-5xl font-black text-slate-900 mb-2 md:mb-4 tracking-tight group-hover:text-amber-600 transition-colors uppercase italic">
+                      <h3 className="text-xl md:text-3xl font-black text-slate-900 mb-2 md:mb-4 tracking-tight group-hover:text-amber-600 transition-colors uppercase italic">
                         {coach.name}
                       </h3>
                       <p className="text-slate-500 font-medium text-sm md:text-lg leading-relaxed">
@@ -201,7 +201,7 @@ export default function CoachesPage() {
 
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="max-w-3xl mx-auto mb-16 md:mb-20">
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4 md:mb-6 tracking-tight uppercase italic">The Academy Standard</h2>
+            <h2 className="text-2xl md:text-4xl font-black text-slate-900 mb-4 md:mb-6 tracking-tight uppercase italic">The Academy Standard</h2>
             <p className="text-sm md:text-lg text-slate-500 font-medium">Why the state&apos;s best athletes choose our faculty.</p>
           </div>
 
@@ -248,7 +248,7 @@ export default function CoachesPage() {
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px] -mr-48 -mt-48" />
             
             <div className="relative z-10 space-y-6 md:space-y-8">
-                <h2 className="text-3xl md:text-6xl font-black text-white tracking-tighter uppercase leading-none">Train with the <span className="text-amber-500 italic">Elite.</span></h2>
+                <h2 className="text-2xl md:text-4xl font-black text-white tracking-tighter uppercase leading-none">Train with the <span className="text-amber-500 italic">Elite.</span></h2>
                 <p className="text-sm md:text-xl text-slate-400 max-w-2xl mx-auto font-medium">
                   Join Telangana Sports Academy. Start your professional athletic journey with an elite assessment today.
                 </p>
