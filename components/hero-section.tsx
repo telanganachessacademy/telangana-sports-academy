@@ -46,7 +46,7 @@ export function HeroSection() {
     {
       href: "https://meet.google.com/uux-vyxa-pgq",
       icon: Bell,
-      label: "BCA Meeting",
+      label: "BCA MEETING",
       bg: "from-rose-500 to-pink-600",
     },
     {
