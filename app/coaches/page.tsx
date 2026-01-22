@@ -14,7 +14,8 @@ import {
   Sparkles,
   CheckCircle2,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  Target
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
