@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import emailjs from "@emailjs/browser"; // Make sure to run: npm install @emailjs/browser
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,9 +21,8 @@ import {
   CheckCircle,
   MessageSquare,
   Globe,
-  HelpCircle,
-  Trophy,
-  ShieldCheck
+  ShieldCheck,
+  Loader2
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -36,6 +36,7 @@ export default function ContactPage() {
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const inquiryTypes = [
     "General Information",
@@ -52,18 +53,45 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-        inquiryType: "",
-      });
-    }, 3000);
+    setIsSending(true);
+
+    // FIXED CREDENTIALS
+    const SERVICE_ID = "service_277ip99"; 
+    const TEMPLATE_ID = "template_s9g6lti";
+    const PUBLIC_KEY = "TSfE8gYMWCMjb7G4h";
+
+    // PROTECTING YOUR FIXED STRUCTURE: 
+    // We bundle the metadata into the message body so it works across all your sites
+    const customizedMessage = `
+SOURCE: Telangana Sports Academy
+CATEGORY: ${formData.inquiryType}
+------------------------------------------
+MESSAGE:
+${formData.message}
+    `;
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      inquiry_type: formData.inquiryType,
+      message: customizedMessage,
+    };
+
+    try {
+      const result = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+      if (result.status === 200) {
+        setIsSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
+        setTimeout(() => setIsSubmitted(false), 5000);
+      }
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      alert("Error sending message. Please try again later.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -81,7 +109,7 @@ export default function ContactPage() {
             <Globe className="w-3.5 h-3.5" />
             <span>International Admissions Open</span>
           </div>
-          <h1 className="text-2xl md:text-4xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-black mb-6 text-slate-900 tracking-tighter leading-none">
             Start Your <span className="text-amber-500 italic uppercase">Journey.</span>
           </h1>
           <p className="text-sm md:text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
@@ -99,34 +127,34 @@ export default function ContactPage() {
             {/* LEFT COLUMN: Contact Details (2 IN ONE LINE ON MOBILE) */}
             <div className="lg:col-span-5 bg-slate-50/50 p-6 md:p-16 relative flex flex-col justify-between border-b lg:border-r lg:border-b-0 border-slate-100">
               <div className="relative z-10">
-                <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 md:mb-4 tracking-tight uppercase italic">Academy Desk</h3>
-                <p className="text-slate-500 font-medium mb-8 md:mb-12 text-xs md:text-lg">Reach us directly via our official institution channels.</p>
+                <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 md:mb-4 tracking-tight uppercase italic text-center lg:text-left">Academy Desk</h3>
+                <p className="text-slate-500 font-medium mb-8 md:mb-12 text-[10px] md:text-lg text-center lg:text-left">Reach us directly via our official institution channels.</p>
                 
                 <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6">
                   {/* Phone */}
-                  <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 transition-all text-center lg:text-left">
+                  <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 transition-all text-center lg:text-left shadow-sm">
                     <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
                       <Phone className="w-5 h-5 md:w-6 md:h-6" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Hotline</p>
-                      <p className="text-[11px] md:text-lg font-black text-slate-900 truncate">+91 9864646481</p>
+                      <p className="text-[10px] md:text-lg font-black text-slate-900 truncate">+91 9864646481</p>
                     </div>
                   </div>
 
                   {/* Mail */}
-                  <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl bg-white border border-slate-100 hover:border-blue-200 transition-all text-center lg:text-left">
+                  <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl bg-white border border-slate-100 hover:border-blue-200 transition-all text-center lg:text-left shadow-sm">
                     <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                       <Mail className="w-5 h-5 md:w-6 md:h-6" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Email</p>
-                      <p className="text-[11px] md:text-lg font-black text-slate-900 truncate">academy@tsa.com</p>
+                      <p className="text-[10px] md:text-lg font-black text-slate-900 truncate">academy@tsa.com</p>
                     </div>
                   </div>
 
-                  {/* HQ */}
-                  <div className="col-span-2 lg:col-span-1 flex flex-col lg:flex-row items-center lg:items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 transition-all text-center lg:text-left">
+                  {/* HQ (Spans full width on mobile) */}
+                  <div className="col-span-2 lg:col-span-1 flex flex-col lg:flex-row items-center lg:items-start gap-3 md:gap-5 p-4 md:p-6 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 transition-all text-center lg:text-left shadow-sm">
                     <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl bg-slate-900 flex items-center justify-center text-amber-500 shrink-0">
                       <MapPin className="w-5 h-5 md:w-6 md:h-6" />
                     </div>
@@ -138,21 +166,21 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Mobile Buttons Grid (2-in-1) */}
-              <div className="mt-10 pt-8 border-t border-slate-100 grid grid-cols-2 gap-3">
-                  <button className="h-10 md:h-14 rounded-xl bg-white border border-slate-200 text-slate-600 font-black uppercase text-[9px] tracking-widest flex items-center justify-center gap-2 hover:bg-amber-600 hover:text-white transition-all shadow-sm">
+              {/* Mobile Buttons Grid */}
+              <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 gap-3">
+                  <button className="h-10 md:h-14 rounded-xl bg-white border border-slate-200 text-slate-600 font-black uppercase text-[8px] md:text-[9px] tracking-widest flex items-center justify-center gap-2 hover:bg-amber-600 hover:text-white transition-all shadow-sm">
                     <Globe className="w-3.5 h-3.5" /> Portal
                   </button>
-                  <button className="h-10 md:h-14 rounded-xl bg-white border border-slate-200 text-slate-600 font-black uppercase text-[9px] tracking-widest flex items-center justify-center gap-2 hover:bg-slate-900 hover:text-white transition-all shadow-sm">
+                  <button className="h-10 md:h-14 rounded-xl bg-white border border-slate-200 text-slate-600 font-black uppercase text-[8px] md:text-[9px] tracking-widest flex items-center justify-center gap-2 hover:bg-slate-900 hover:text-white transition-all shadow-sm">
                     <MessageSquare className="w-3.5 h-3.5" /> Support
                   </button>
               </div>
             </div>
 
             {/* RIGHT COLUMN: Contact Form */}
-            <div className="lg:col-span-7 p-8 md:p-20 bg-white">
+            <div className="lg:col-span-7 p-6 md:p-20 bg-white">
               {isSubmitted ? (
-                <div className="h-full flex flex-col items-center justify-center text-center py-10">
+                <div className="h-full flex flex-col items-center justify-center text-center py-10 animate-in fade-in zoom-in duration-500">
                   <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mb-6 border border-amber-100 shadow-xl shadow-amber-50">
                     <CheckCircle className="w-10 h-10 text-amber-600" />
                   </div>
@@ -166,6 +194,7 @@ export default function ContactPage() {
                       <Label className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">Name</Label>
                       <Input
                         value={formData.name}
+                        disabled={isSending}
                         onChange={(e) => handleInputChange("name", e.target.value)}
                         className="h-12 md:h-14 rounded-xl md:rounded-2xl bg-slate-50 border-slate-100 focus:border-amber-500 font-bold"
                         placeholder="Your Name"
@@ -176,6 +205,7 @@ export default function ContactPage() {
                       <Label className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">Email</Label>
                       <Input
                         type="email"
+                        disabled={isSending}
                         value={formData.email}
                         onChange={(e) => handleInputChange("email", e.target.value)}
                         className="h-12 md:h-14 rounded-xl md:rounded-2xl bg-slate-50 border-slate-100 focus:border-amber-500 font-bold"
@@ -189,6 +219,7 @@ export default function ContactPage() {
                     <div className="space-y-2">
                       <Label className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">Phone</Label>
                       <Input
+                        disabled={isSending}
                         value={formData.phone}
                         onChange={(e) => handleInputChange("phone", e.target.value)}
                         className="h-12 md:h-14 rounded-xl md:rounded-2xl bg-slate-50 border-slate-100 focus:border-amber-500 font-bold"
@@ -198,6 +229,7 @@ export default function ContactPage() {
                     <div className="space-y-2">
                       <Label className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">Interest</Label>
                       <Select
+                        disabled={isSending}
                         value={formData.inquiryType}
                         onValueChange={(value) => handleInputChange("inquiryType", value)}
                       >
@@ -216,6 +248,7 @@ export default function ContactPage() {
                   <div className="space-y-2">
                     <Label className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">Message</Label>
                     <Textarea
+                      disabled={isSending}
                       value={formData.message}
                       onChange={(e) => handleInputChange("message", e.target.value)}
                       className="min-h-[140px] rounded-2xl md:rounded-[2rem] bg-slate-50 border-slate-100 focus:border-amber-500 p-4 md:p-6 font-medium text-slate-900 resize-none"
@@ -226,9 +259,14 @@ export default function ContactPage() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-amber-500 hover:bg-amber-600 text-white font-black uppercase tracking-[0.2em] h-14 md:h-16 rounded-xl md:rounded-2xl shadow-xl shadow-amber-100 text-[10px] md:text-xs"
+                    disabled={isSending}
+                    className="w-full bg-amber-500 hover:bg-amber-600 text-white font-black uppercase tracking-[0.2em] h-14 md:h-16 rounded-xl md:rounded-2xl shadow-xl shadow-amber-100 text-[10px] md:text-xs transition-all active:scale-[0.98]"
                   >
-                    Send Message <Send className="ml-2 w-4 h-4" />
+                    {isSending ? (
+                      <><Loader2 className="mr-2 w-4 h-4 animate-spin" /> Processing...</>
+                    ) : (
+                      <>Send Message <Send className="ml-2 w-4 h-4" /></>
+                    )}
                   </Button>
                 </form>
               )}
@@ -240,7 +278,7 @@ export default function ContactPage() {
       {/* --- MAP SECTION --- */}
       <section className="px-4 pb-20">
         <div className="container mx-auto max-w-7xl">
-          <div className="rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl border-[6px] md:border-[12px] border-white h-[400px] md:h-[500px] relative group grayscale hover:grayscale-0 transition-all duration-[1s]">
+          <div className="rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl border-[6px] md:border-[12px] border-white h-[400px] md:h-[550px] relative group grayscale hover:grayscale-0 transition-all duration-[1s]">
             <iframe
               title="Academy Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8902674607427!2d78.50310917499912!3d17.322055904365462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9992786f1711%3A0xc2a03126f2eff5c4!2s11-13-75%20Road%20No%202%2C%20Alkapuri%2C%20Kothapet%2C%20Hyderabad%2C%20Telangana%20500035!5e0!3m2!1sen!2sin!4v1694871600000!5m2!1sen!2sin"
@@ -267,7 +305,7 @@ export default function ContactPage() {
              <div className="flex justify-center mb-6">
                 <ShieldCheck className="w-12 h-12 text-amber-500" />
              </div>
-             <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight uppercase italic">Elite Support</h2>
+             <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight uppercase italic">Elite Support</h2>
              <p className="text-sm md:text-lg text-slate-500 font-medium">Quick answers for professional athletes.</p>
           </div>
           
@@ -282,7 +320,7 @@ export default function ContactPage() {
                 <h3 className="font-black text-slate-900 mb-2 md:mb-4 flex items-start text-sm md:text-xl tracking-tight">
                   <span className="text-amber-500 mr-3 font-black">Q.</span> {faq.q}
                 </h3>
-                <p className="text-slate-500 font-medium text-xs md:text-base leading-relaxed pl-7 border-l-2 border-slate-100 group-hover:border-amber-100 transition-colors">{faq.a}</p>
+                <p className="text-slate-500 font-medium text-[10px] md:text-base leading-relaxed pl-7 border-l-2 border-slate-200 group-hover:border-amber-100 transition-colors">{faq.a}</p>
               </div>
             ))}
           </div>
