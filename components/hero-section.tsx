@@ -117,7 +117,7 @@ export function HeroSection() {
                 size="lg"
                 className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 text-white font-bold px-8 py-5.5 rounded-2xl shadow-2xl transition-all duration-300 text-lg group animate-pulse-glow w-full sm:w-auto"
               >
-                <a href="https://svc-ui-7.netlify.app/login" target="_blank">
+                <a href="https://tcsonline.telanganachessschool.com" target="_blank">
                   <Users className="w-5 h-5 mr-2" />
                   ONLINE COACHING
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
